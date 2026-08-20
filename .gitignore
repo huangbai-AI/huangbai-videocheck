@@ -4,3 +4,12 @@
 .env.*
 work/
 outputs/
+videocheck-result/
+screenshots/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
