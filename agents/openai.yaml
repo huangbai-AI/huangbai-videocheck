@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频拆表飞书"
+  short_description: "把视频拆成飞书文档里的三列分镜修改表"
+  default_prompt: "Use $videocheck to split this video into a three-column Feishu Docx table."
