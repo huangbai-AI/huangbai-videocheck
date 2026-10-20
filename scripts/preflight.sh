@@ -23,6 +23,7 @@ show_command() {
 
 printf 'Videocheck 环境检查\n\n'
 
+show_command '批注网站运行' python3 python || true
 show_command '视频处理' ffmpeg || true
 show_command '视频信息' ffprobe || true
 show_command '语音识别' whisper-cli whisper faster-whisper || true

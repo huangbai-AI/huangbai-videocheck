@@ -13,3 +13,13 @@ screenshots/
 *.mp3
 *.wav
 *.m4a
+
+# Runtime projects and private review data
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+review-projects/
+**/data/project.json
+**/data/segments.json
+**/media/
