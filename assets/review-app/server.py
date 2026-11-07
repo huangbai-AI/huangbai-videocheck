@@ -30,11 +30,15 @@ def init():
         c.execute('''CREATE TABLE IF NOT EXISTS comments (
           id TEXT PRIMARY KEY, time REAL NOT NULL, row_index INTEGER NOT NULL,
           text TEXT NOT NULL, deleted INTEGER NOT NULL DEFAULT 0,
+          resolved INTEGER NOT NULL DEFAULT 0,
           version INTEGER NOT NULL DEFAULT 1, synced_version INTEGER NOT NULL DEFAULT 0,
           status TEXT NOT NULL DEFAULT 'pending', error TEXT NOT NULL DEFAULT '',
           last_synced TEXT NOT NULL DEFAULT '', remote_block TEXT NOT NULL DEFAULT '',
           attempts INTEGER NOT NULL DEFAULT 0, retry_at REAL NOT NULL DEFAULT 0,
           created_at REAL NOT NULL, updated_at REAL NOT NULL)''')
+        columns = {row['name'] for row in c.execute('PRAGMA table_info(comments)')}
+        if 'resolved' not in columns:
+            c.execute('ALTER TABLE comments ADD COLUMN resolved INTEGER NOT NULL DEFAULT 0')
         c.execute("UPDATE comments SET status='pending' WHERE status='syncing'")
 
 def stamp(t):
@@ -229,6 +233,21 @@ class Handler(BaseHTTPRequestHandler):
                     else:
                         t=body.get('time');idx=row_at(t)
                         c.execute('INSERT INTO comments (id,time,row_index,text,created_at,updated_at) VALUES (?,?,?,?,?,?)',(ident,t,idx,text,now,now))
+                elif path == '/api/status':
+                    old = c.execute('SELECT * FROM comments WHERE id=? AND deleted=0', (body.get('id'),)).fetchone()
+                    if not old:
+                        return self.json({'error': '未找到批注'}, 404)
+                    resolved = body.get('resolved')
+                    if type(resolved) is not bool:
+                        raise ValueError('请选择修改状态')
+                    if body.get('version') != old['version']:
+                        return self.json({'error': '批注已更新，请刷新后再设置状态'}, 409)
+                    # Review status is local metadata, independent of the Feishu text sync queue.
+                    c.execute('UPDATE comments SET resolved=? WHERE id=?', (int(resolved), old['id']))
+                    note = dict(old)
+                    note['resolved'] = resolved
+                    c.commit()
+                    return self.json({'ok': True, 'note': note})
                 elif path=='/api/delete':
                     old=c.execute('SELECT * FROM comments WHERE id=?',(body.get('id'),)).fetchone()
                     if not old:raise ValueError('未找到批注')

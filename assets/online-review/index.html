@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>逐帧 · 在线视频批注</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f5f0;
+        color: #282b25;
+        font:
+          14px system-ui,
+          sans-serif;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      nav {
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 8px 20px;
+        border-bottom: 1px solid #e0e3d7;
+        background: #edeee5;
+      }
+      strong,
+      a,
+      button {
+        white-space: nowrap;
+      }
+      #videos {
+        display: flex;
+        gap: 6px;
+        overflow: auto;
+        flex: 1;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        color: #62685d;
+        border-radius: 6px;
+        padding: 8px 10px;
+      }
+      button[aria-pressed="true"] {
+        background: #65754b;
+        color: white;
+      }
+      a {
+        color: #526b36;
+        font-size: 12px;
+      }
+      iframe {
+        border: 0;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+      }
+      p {
+        padding: 12px 20px;
+      }
+      @media (max-width: 700px) {
+        nav {
+          gap: 8px;
+          padding-inline: 10px;
+        }
+        strong {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="视频切换">
+      <strong id="project-title">逐帧</strong>
+      <div id="videos"></div>
+      <a href="api/export.csv" download="全部批注.csv">导出全部批注</a>
+    </nav>
+    <iframe
+      id="review"
+      title="视频审阅与批注"
+      allow="fullscreen; autoplay"
+      allowfullscreen
+    ></iframe>
+    <p id="load-error" hidden>暂时无法加载视频列表，请刷新后重试。</p>
+    <script src="hub.js"></script>
+  </body>
+</html>

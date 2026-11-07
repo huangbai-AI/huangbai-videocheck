@@ -13,6 +13,7 @@
 现在可以生成一个本机运行的「逐帧」网站：暂停视频，在当前时间点填写意见，提交后自动同步到飞书分镜表的第三列。
 
 - 点批注时间回到画面，支持编辑、删除、倍速、键盘快捷键和导出。
+- 收起输入框可以让批注列表显示更多内容。草稿会保留。批注可标记「已修改／未修改」，飞书链接可直接打开。
 - 未提交草稿在浏览器保存；已提交批注存入本机数据库。同步失败保留内容并重试，写回后重新读取确认。
 - 同一行可以有多条批注，不覆盖原口播、截图或其他已有意见。
 - 网站使用本机 `lark-cli` 的登录；视频不上传网站服务。仅绑定本机地址，不能直接给外地同事访问。
@@ -22,6 +23,8 @@
 > 使用 videocheck，把这个视频拆到飞书，并给我一个能暂停批注、自动同步修改意见的网站。
 
 已有飞书表格时，提供原视频、对应的分段 JSON 和 Docx 链接即可生成。具体命令、数据格式和验证方式见 [批注网站说明](references/video-review.md)。首次生成网站需要 Python 3.10+、ffmpeg、ffprobe 和已授权的 lark-cli；不满足时可继续使用原有拆表与本地报告流程。
+
+用户明确要求上线时，也可以生成多视频共用的在线批注站。批注跨设备保存，支持分镜表与整站导出。见 [在线批注说明](references/online-review.md)。
 
 ## 适合谁
 
@@ -292,9 +295,12 @@ videocheck/
 ├── README.md                # 安装与使用说明
 ├── agents/openai.yaml       # 技能显示信息
 ├── scripts/preflight.sh     # 环境能力检查
-├── scripts/create_review.py # 生成独立的批注网站
-├── assets/review-app/       # 播放器、批注与飞书同步代码
-├── references/video-review.md # 网站使用与验证
+├── scripts/create_review.py # 生成本机批注网站
+├── scripts/create_online_review.py # 生成在线部署包
+├── assets/review-app/       # 共用网页模板及本机飞书同步
+├── assets/online-review/    # 多视频切换及在线批注服务
+├── references/video-review.md # 本机网站使用与验证
+├── references/online-review.md # 在线站点使用与验证
 ├── tests/                  # 隔离样例测试
 └── templates/report.md      # 本地结果模板
 ```

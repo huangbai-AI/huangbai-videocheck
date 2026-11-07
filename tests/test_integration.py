@@ -70,9 +70,17 @@ class Integration(unittest.TestCase):
     with urllib.request.urlopen(req) as r:self.assertEqual(r.status,206);self.assertEqual(len(r.read()),100)
     ident=uuid.uuid4().hex;body={'id':ident,'time':1.5,'text':'测试批注 <原样>\n第二行'}
     post('/api/comments',body);note=synced(ident);self.assertEqual(note['row_index'],1)
+    self.assertEqual(note['resolved'],0)
+    revision=json.loads(remote.read_text())['revision_id']
+    result=post('/api/status',{'id':ident,'version':note['version'],'resolved':True})
+    self.assertTrue(result['note']['resolved'])
+    self.assertEqual(json.loads(remote.read_text())['revision_id'],revision)
     post('/api/comments',body);self.assertEqual(len(state()['comments']),1)
     post('/api/comments',{'id':ident,'version':note['version'],'text':'更新意见'});note=synced(ident)
     proc.terminate();proc.wait(timeout=10);start();self.assertEqual(state()['comments'][0]['text'],'更新意见')
+    self.assertTrue(state()['comments'][0]['resolved'])
+    post('/api/status',{'id':ident,'version':note['version'],'resolved':False})
+    self.assertFalse(state()['comments'][0]['resolved'])
     post('/api/delete',{'id':ident,'version':note['version']});synced(ident)
     final=json.loads(remote.read_text())['content']
     self.assertNotIn('视频批注',final);self.assertEqual(final.count('已有意见'),2)
