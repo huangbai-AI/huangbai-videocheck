@@ -1,4 +1,4 @@
-# Videocheck
+# 黄白视频拆表与批注 · huangbai-videocheck
 
 把视频按口播的半句或短句拆开，为每一段匹配时间、文字和当前画面截图，最终生成一张三列表格：
 
@@ -20,7 +20,7 @@
 
 对 Agent 说：
 
-> 使用 videocheck，把这个视频拆到飞书，并给我一个能暂停批注、自动同步修改意见的网站。
+> 使用 huangbai-videocheck，把这个视频拆到飞书，并给我一个能暂停批注、自动同步修改意见的网站。
 
 已有飞书表格时，提供原视频、对应的分段 JSON 和 Docx 链接即可生成。具体命令、数据格式和验证方式见 [批注网站说明](references/video-review.md)。首次生成网站需要 Python 3.10+、ffmpeg、ffprobe 和已授权的 lark-cli；不满足时可继续使用原有拆表与本地报告流程。
 
@@ -39,17 +39,17 @@
 
 ```bash
 mkdir -p ~/.codex/skills
-git clone https://github.com/huangbai-AI/videocheck.git ~/.codex/skills/videocheck
+git clone https://github.com/huangbai-AI/huangbai-videocheck.git ~/.codex/skills/huangbai-videocheck
 ```
 
 重新启动 Codex 或让它重新加载技能，然后发送：
 
-> 使用 videocheck，把 `/完整路径/video.mp4` 拆成分镜修改表。如果可以写飞书就写入飞书，否则给我本地结果。
+> 使用 huangbai-videocheck，把 `/完整路径/video.mp4` 拆成分镜修改表。如果可以写飞书就写入飞书，否则给我本地结果。
 
 以后更新技能：
 
 ```bash
-git -C ~/.codex/skills/videocheck pull
+git -C ~/.codex/skills/huangbai-videocheck pull
 ```
 
 ### 其他支持技能目录的 Agent
@@ -57,7 +57,7 @@ git -C ~/.codex/skills/videocheck pull
 把整个仓库复制到该 Agent 的技能目录，确保入口文件仍是：
 
 ```text
-videocheck/SKILL.md
+huangbai-videocheck/SKILL.md
 ```
 
 不同产品的技能目录位置可能不同，请以该产品文档为准。
@@ -290,7 +290,7 @@ yt-dlp --no-playlist -o 'input.%(ext)s' '视频链接'
 ## 仓库结构
 
 ```text
-videocheck/
+huangbai-videocheck/
 ├── SKILL.md                 # Agent 执行规则
 ├── README.md                # 安装与使用说明
 ├── agents/openai.yaml       # 技能显示信息

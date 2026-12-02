@@ -1,9 +1,9 @@
 ---
-name: videocheck
+name: huangbai-videocheck
 description: 把本地或网页视频按半句拆成带时间、口播和截图的三列分镜修改表，优先写入飞书 Docx；没有飞书 CLI、原生语音或视觉能力时，自动使用连接器、开放接口、本地开源工具或离线结果目录。同时提供本机视频批注网站，暂停时写意见并自动同步到飞书对应行。用于拆视频、分镜表、视频批注、边看边改及修改意见同步。
 ---
 
-# Videocheck
+# 黄白视频拆表与批注 · huangbai-videocheck
 
 ## 目标
 

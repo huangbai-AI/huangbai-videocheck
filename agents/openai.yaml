@@ -1,4 +1,4 @@
 interface:
-  display_name: "视频拆表与批注"
+  display_name: "黄白视频拆表与批注"
   short_description: "把视频拆成飞书三列修改表，并提供暂停批注、自动同步意见的网站"
-  default_prompt: "使用 $videocheck 把视频按短句拆成飞书三列分镜表，需要边看边改时生成本机批注网站并自动同步修改意见。"
+  default_prompt: "使用 $huangbai-videocheck 把视频按短句拆成飞书三列分镜表，需要边看边改时生成本机批注网站并自动同步修改意见。"
